@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новая или б/у ДГУ — протокол осмотра и сравнение цен | Технозион</title>
+<meta name="description" content="Бесплатный протокол проверки дизельного генератора перед покупкой. Сверка наработки, ТО, документов и дефектов. Сравнение смет новой и б/у ДГУ, печать в PDF.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172a38;--muted:#516577;--line:#d5dfe6;--paper:#fff;--warn:#923814;--softwarn:#fff2df;--ok:#006249;--softok:#e1f4eb}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:1180px;padding-inline:clamp(16px,4vw,48px);margin:auto}
+header{padding-top:22px;padding-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.9rem,5vw,3.55rem);line-height:1.04;letter-spacing:-.048em;max-width:960px;margin:26px 0 16px}
+h2{font-size:1.33rem;letter-spacing:-.03em;line-height:1.23}
+h3{font-size:1.02rem;line-height:1.35}
+small,.small{font-size:.875rem;line-height:1.47;color:var(--muted)}
+.intro{max-width:730px;color:var(--muted);font-size:1.03rem}
+.bar,.actions,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions{justify-content:flex-start;gap:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:.81rem;font-weight:800;letter-spacing:.11em}
+.logo svg{width:28px;height:28px;display:block}
+.tag{font-size:.76rem;letter-spacing:.065em;font-weight:750;text-transform:uppercase}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{text-decoration-thickness:2px}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+input,select,textarea{width:100%;display:block;padding:10px 11px;background:white;border-radius:8px;border:1px solid #aebec9;line-height:1.3;min-height:45px}
+textarea{resize:vertical;min-height:70px}
+input::placeholder,textarea::placeholder{color:#768490}
+button{border:1px solid var(--line);border-radius:8px;cursor:pointer;background:white;font-size:.91rem;line-height:1.25;font-weight:650;min-height:44px;padding:10px 15px}
+button:hover{background:#edf3f7}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover{filter:brightness(.92)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #287bd5;outline-offset:3px}
+input[aria-invalid=true]{border:2px solid #ae4126;background:#fff7f2}
+label{display:flex;flex-direction:column;gap:5px;font-weight:630;font-size:.885rem}
+label input,label select,label textarea{font-size:1rem;font-weight:400}
+label small{font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stack{display:grid;gap:18px;align-content:start}
+.grid>*,.stack>*,.columns>*,.title>*{min-width:0;overflow-wrap:anywhere}
+.full{grid-column:1/-1}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(17px,2.4vw,26px)}
+.box .tag{color:var(--accent)}
+.box .hint{border-radius:10px;background:var(--tint);padding:14px 16px;font-size:.92rem}
+.flag{background:var(--softwarn);color:var(--warn);padding:10px 13px;border-radius:9px;font-weight:650;font-size:.9rem}
+.clear{background:var(--softok);color:var(--ok)}
+.num{font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0}
+li+li{margin-top:5px}
+.list{font-size:.92rem}
+pre{margin:0;font:inherit;font-size:.94rem;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding-top:25px;padding-bottom:40px}
+footer .small{max-width:870px}
+[hidden]{display:none!important}
+#printout{display:none}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:13px}.actions>button{flex:1 1 auto}.bar .actions{width:100%}header{padding-top:16px}.box{border-radius:13px}h1{margin-top:17px}.bar{gap:15px}}
+@media print{@page{margin:16mm}body{background:white;color:black}header,main,footer,noscript{display:none!important}#printout{display:block;font:10.5pt/1.45 Arial,sans-serif;overflow-wrap:anywhere}#printout pre{font:inherit}#printout h2{margin-bottom:13pt}}
+:root{--accent:#116454;--tint:#e9f4ed}
+body{background:#f2f5f0}
+.columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);align-items:start;gap:20px}
+.hero{background:#153e37;color:white}
+.hero .tag{color:#abe9cb}
+.hero .small{color:#d8e6e1}
+.hero .num{font-size:2.6rem;letter-spacing:-.05em;line-height:1;font-weight:650}
+progress{width:100%;height:10px;border:none;border-radius:20px;background:#41685e;accent-color:#9ae6bf;display:block;margin-top:8px}
+progress::-webkit-progress-bar{background:#41685e;border-radius:20px}
+progress::-webkit-progress-value{background:#9ae6bf;border-radius:20px}
+.item{border-top:1px solid var(--line);padding-top:17px}
+.item h3{margin-bottom:5px}
+.item .grid{margin-top:11px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+label.tick{display:flex;align-items:flex-start;flex-direction:row;gap:10px;padding-block:4px}
+.tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accent);flex:none}
+#issues{color:var(--warn)}
+aside{position:sticky;top:15px}
+#details{max-height:41vh;overflow:auto;padding-right:4px}
+#details ul:empty{display:none}
+#details h3{margin-bottom:9px}
+#details h3:not(:first-child){margin-top:16px}
+@media(max-width:890px){.columns{display:flex;flex-direction:column}.columns>*,#details{width:100%;max-height:none}aside{position:static}.hero{padding:17px}.hero .num{font-size:2rem}}
+</style></head>
+<body>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path fill="#fff" d="M5 8h23l-2 5h-7l-4 12H9l4-12H5z"/></svg>ТЕХНОЗИОН</div><div class="actions"><button id="sample">Пример</button><button id="reset">Очистить</button><button class="primary" id="print">Печать / PDF</button></div></div>
+<h1>Новая или б/у ДГУ?</h1>
+<p class="intro">Соберите подтверждения по подержанной станции и сравните две сметы. В протокол попадут расхождения и вопросы продавцу.</p></header>
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+<main class="columns">
+<div class="stack" id="inputs">
+<p class="flag" id="demo" hidden>Пример с вымышленными данными. Для своего осмотра нажмите «Очистить».</p>
+<section class="box stack">
+<div class="title"><h2>Паспорт и история</h2><span class="tag">01 · Б/у ДГУ</span></div>
+<div class="grid">
+<label class="full">Модель и исполнение<input id="model" placeholder="Например, 100 кВт в кожухе" maxlength="160"></label>
+<label>Продавец или код предложения<input id="seller" maxlength="120"></label>
+<label>Дата осмотра<input id="date" type="date"></label>
+<label>Номер на табличке<input id="serial" maxlength="70"></label>
+<label>Номер в паспорте<input id="paper" maxlength="70"></label>
+<label>Сейчас, моточасы<input id="current" inputmode="decimal" placeholder="По фото счётчика"></label>
+<label>При последнем ТО, моточасы<input id="last" inputmode="decimal" placeholder="По акту"></label>
+<label>Дата последнего ТО<input id="lastDate" type="date"></label>
+<p class="small">Укажите до одного знака после запятой. Если данных нет, оставьте поле пустым. Ноль означает фактическое показание.</p>
+<label class="full">Дефекты и замечания по отчёту<textarea id="defectsNote" rows="3" maxlength="2000" placeholder="Что выявлено, дата и номер заключения. Если данных нет, отметьте, что ещё нужно выяснить."></textarea></label>
+</div></section>
+<section class="box stack">
+<div class="title"><h2>Подтверждения</h2><span class="tag">02 · Документы</span></div>
+<p class="small">Для каждого пункта укажите статус и источник. Подтверждение засчитывается только с записью о документе. Номер и дата акта помогут найти его позднее.</p>
+<div id="items" class="stack"></div>
+</section>
+<section class="box stack">
+<div class="title"><h2>Сравнение смет</h2><span class="tag">03 · Рубли</span></div>
+<p class="small">Укажите доплаты, которых ещё нет в цене. Учтите доставку, диагностику, недостающие опции и обязательные работы. Нулевые доплаты обозначьте цифрой 0.</p>
+<div id="costs" class="grid"></div>
+<label class="tick"><input id="sameScope" type="checkbox">Проверены одинаковая задача, режим мощности, состав поставки и порядок учёта налогов.</label>
+<div class="hint stack"><div class="row"><strong>Новая</strong><strong class="num" id="fresh"></strong></div><div class="row"><strong>Б/у</strong><strong class="num" id="used"></strong></div><p id="result"></p></div>
+<p class="small">Разница отражает только указанные суммы. Для проверки состояния и остаточного ресурса привлеките независимого специалиста.</p>
+<label>Следующее действие<textarea id="nextStep" rows="2" placeholder="Например, запросить акт последнего ТО до согласования покупки" maxlength="1000"></textarea></label>
+<div class="actions"><button class="primary" id="export">Скачать протокол TXT</button><button id="print2">Печать / PDF</button></div>
+</section></div>
+<aside class="stack">
+<section class="box stack hero" aria-live="polite">
+<span class="tag">Есть источник</span>
+<div><div class="num" id="progressLabel">0 из 8</div><progress id="progress" max="8" value="0" aria-label="Подтверждения с источником"></progress></div>
+<p id="status" class="small"></p>
+</section>
+<section class="box"><div id="details" tabindex="0" aria-label="Нерешённые вопросы">
+<h3 id="issuesHeading">Расхождения</h3><ul class="list" id="issues"></ul>
+<h3 id="gapsHeading">Что уточнить</h3><ul class="list" id="gaps"></ul>
+</div></section>
+<section class="box stack">
+<h2>Сверить с заводом</h2>
+<a href="https://tehnozion.com/articles/pasport-dizelnogo-generatora?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_used&amp;utm_content=tool_passport" target="_blank" rel="noopener noreferrer">Какие сведения искать в паспорте</a>
+<a href="https://tz-krd.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_used&amp;utm_content=tool_quote" target="_blank" rel="noopener noreferrer">Запросить цену новой ДГУ</a>
+</section></aside>
+</main>
+<footer><p class="small">Данные обрабатываются на этом устройстве. Страница ничего не отправляет продавцу. Сохраните протокол до закрытия вкладки. Для публичной пересылки удалите номера и личные данные.</p></footer>
+<section id="printout"><pre id="report"></pre></section>
+<script id="logic">
+const $ = id => document.getElementById(id);
+function field(id) { return $(id).value.trim(); }
+function setText(id, value) { $(id).textContent = value; }
+function format(n, digits=2) {
+  return n === null ? '—' : new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(n);
+}
+function download(name,text,contentType='text/plain') {
+  const blob = new Blob(['\ufeff',text], {type:contentType+';charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function fillList(id,items) {
+  $(id).replaceChildren(...items.map(text => {
+    const li = document.createElement('li');
+    li.textContent = text; return li;
+  }));
+}
+const checks = [
+ ['id','Паспорт и маркировка','Сверьте модель, мощность и серийный номер по фото таблички и паспорту.'],
+ ['rights','Документы продавца','Сопоставьте название продавца в договоре и документах на установку.'],
+ ['kit','Комплектация','Отметьте исполнение, автоматику, бак, ключи и документы по описи.'],
+ ['hours','История наработки','Запросите датированные фото счётчика, записи и сведения о замене контроллера.'],
+ ['service','История обслуживания','Сопоставьте журнал ТО и акты работ с датами и показаниями счётчика.'],
+ ['test','Состояние и испытания','Попросите заключение независимого специалиста и протокол с датой и номером установки.'],
+ ['defects','Перечень дефектов','Зафиксируйте замечания специалиста или явную запись об их отсутствии в отчёте.'],
+ ['terms','Гарантия и передача','Уточните остаток гарантии или её отсутствие, условия передачи и ответственность за дефекты.']
+];
+const stages = {pending:'Нужно запросить', verified:'Есть подтверждение', conflict:'Расхождение', absent:'Нет документа'};
+const fields = [
+ ['model','Модель и исполнение'],['seller','Продавец или код предложения'],['date','Дата осмотра'],
+ ['serial','Номер на табличке'],['paper','Номер в паспорте'],['current','Наработка сейчас, мч'],
+ ['last','Наработка при последнем ТО, мч'],['lastDate','Дата последнего ТО'],
+ ['defectsNote','Дефекты и замечания по отчёту']
+];
+const costs = [
+ ['newPrice','Цена новой ДГУ'],['newExtras','Доплаты по новой ДГУ'],
+ ['usedPrice','Цена б/у ДГУ'],['usedExtras','Доплаты по б/у ДГУ']
+];
+function number(raw,max,places) {
+  const entered = String(raw ?? '').trim().replace(/[\u00A0\u202F]/g,' ');
+  if(entered.includes(' ') && !/^\d{1,3}(?: \d{3})+(?:[,.]\d+)?$/.test(entered)) return null;
+  const clean = entered.replace(/ /g,'').replace(',','.');
+  if (!new RegExp('^\\d+(?:\\.\\d{1,'+places+'})?$').test(clean)) return null;
+  const n=Number(clean);
+  return Number.isFinite(n) && n<=max ? n : null;
+}
+function assessment(data) {
+  const val=k=>String(data[k] ?? '').trim();
+  const issues=[], bad=[], gaps=[];
+  const miss=(key,reason,invalid=false)=>{gaps.push(reason); if(invalid) bad.push(key)};
+  const norm=s=>s.trim().toUpperCase();
+  if (val('serial') && val('paper') && norm(val('serial'))!==norm(val('paper'))) {
+    issues.push('Серийные номера на табличке и в паспорте различаются.');
+    bad.push('serial','paper');
+  }
+  for(const [key,label] of fields) {
+    if (!val(key)) miss(key,label);
+  }
+  const now=number(val('current'),1e7,1), prev=number(val('last'),1e7,1);
+  for(const [k,n] of [['current',now],['last',prev]]) {
+    if(val(k) && n===null) miss(k, k==='current' ? 'Проверьте текущую наработку.' : 'Проверьте наработку в акте ТО.',true);
+  }
+  if(now!==null && prev!==null && now<prev) {
+    issues.push('Сейчас моточасов меньше, чем в акте ТО. Запросите историю счётчика.');
+    bad.push('last','current');
+  }
+  if(val('date') && val('lastDate') && val('lastDate')>val('date')) {
+    issues.push('Дата последнего ТО позже осмотра. Сверьте обе даты.'); bad.push('date','lastDate');
+  }
+  const confirmed=[];
+  for(const [k,label] of checks) {
+    const status=val(k+'Status'), note=val(k+'Evidence');
+    if(status==='verified' && note) confirmed.push(k);
+    else if(status==='conflict') issues.push(label+' — '+(note||'уточните суть расхождения'));
+    else if(status==='verified') gaps.push(label+' — укажите источник подтверждения');
+    else gaps.push(label+' — '+(stages[status]||stages.pending).toLowerCase());
+  }
+  const values={};
+  for(const [k,label] of costs) {
+    const invalid=number(val(k),1e12,2);
+    values[k]=invalid===0 && k.endsWith('Price') ? null : invalid;
+    if(val(k) && values[k]===null) miss(k,label+' — проверьте сумму в рублях',true);
+  }
+  const total=prefix=>{
+    const a=values[prefix+'Price'], b=values[prefix+'Extras'];
+    return a===null||b===null ? null : Math.round((a+b)*100)/100;
+  };
+  const fresh=total('new'), used=total('used');
+  const diff=fresh===null||used===null||!data.sameScope ? null : Math.round((fresh-used)*100)/100;
+  let result='Сравнение появится после заполнения четырёх сумм и сверки условий.';
+  if(diff!==null) result=diff===0 ? 'Суммы совпадают.' :
+    (diff>0?'Вариант б/у дешевле по смете на ':'Новая ДГУ дешевле по смете на ')+format(Math.abs(diff))+' ₽.';
+  return {issues,gaps,bad,confirmed,fresh,used,diff,result};
+}
+function protocol(data,r) {
+  const val=k=>String(data[k]??'').trim()||'не указано';
+  const lines=[
+    'ОСМОТР ДИЗЕЛЬНОГО ГЕНЕРАТОРА · ТЕХНОЗИОН',
+    data.demo?'Демонстрационный пример с вымышленными данными':'Рабочая запись покупателя',
+    'Подтверждения с источником — '+r.confirmed.length+' из '+checks.length,
+    '', ...fields.map(([k,t])=>t+' — '+val(k)),
+    '', 'ПОДТВЕРЖДЕНИЯ',
+    ...checks.map(([k,t],i)=>(i+1)+'. '+t+' — '+
+      (data[k+'Status']==='verified'&&!String(data[k+'Evidence']||'').trim()?'нет ссылки на документ':stages[data[k+'Status']]||stages.pending)+
+      '\n   Запись — '+val(k+'Evidence')),
+    '', 'РАСХОЖДЕНИЯ',...(r.issues.length?r.issues.map(t=>'• '+t):['Не отмечены.']),
+    '', 'ЧТО УТОЧНИТЬ', ...(r.gaps.length?r.gaps.map(t=>'• '+t):['Пустых обязательных полей нет.']),
+    '', 'СРАВНЕНИЕ ЗАТРАТ, ₽',
+    ...costs.map(([k,t])=>t+' — '+val(k)),
+    'Расчёт для новой ДГУ — '+format(r.fresh), 'Расчёт для б/у — '+format(r.used),
+    'Сопоставимость подтверждена покупателем — '+(data.sameScope?'да':'нет'), r.result,
+    'Следующее действие — '+val('nextStep'), '',
+    'Протокол фиксирует переданные сведения. Для вывода о состоянии нужна независимая техническая оценка.'
+  ];
+  return lines.join('\n');
+}
+</script>
+<script>
+for(const [k,title,help] of checks) {
+  const box=document.createElement('section');
+  box.className='item';
+  const options=Object.entries(stages).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+  box.innerHTML='<h3>'+title+'</h3><p class="small">'+help+'</p><div class="grid"><label>Статус<select id="'+k+'Status">'+options+'</select></label><label>Источник или вопрос<input id="'+k+'Evidence" maxlength="500" placeholder="Документ, дата или замечание"></label></div>';
+  $('items').append(box);
+}
+for(const [k,t] of costs) {
+  const label=document.createElement('label');
+  label.textContent=t+', ₽';
+  const input=document.createElement('input'); input.id=k; input.inputMode='decimal'; input.placeholder='Не указано';
+  label.append(input); $('costs').append(label);
+}
+const controls=Array.from($('inputs').querySelectorAll('input,textarea,select'));
+let demo=false, dirty=false;
+function refresh() {
+  const data={demo};
+  for(const node of controls) {
+    data[node.id]=node.type==='checkbox'?node.checked:field(node.id);
+  }
+  const r=assessment(data);
+  $('demo').hidden=!demo;
+  for(const node of controls) node.setAttribute('aria-invalid',String(r.bad.includes(node.id)));
+  setText('progressLabel',r.confirmed.length+' из '+checks.length);
+  $('progress').value=r.confirmed.length;
+  setText('status',r.issues.length?'Расхождений — '+r.issues.length+'. Уточните их до решения.':
+    r.gaps.length?'Нужно уточнить пунктов — '+r.gaps.length+'.':'Записи заполнены. Вывод о состоянии делает специалист.');
+  setText('issuesHeading',r.issues.length?'Расхождения':'Расхождения не отмечены');
+  setText('gapsHeading',r.gaps.length?'Что уточнить':'Обязательные записи заполнены');
+  fillList('issues',r.issues); fillList('gaps',r.gaps);
+  for(const id of ['used','fresh']) setText(id,r[id]===null?'Не хватает данных':format(r[id])+' ₽');
+  setText('result',r.result);
+  setText('report',protocol(data,r));
+}
+function loadExample(on) {
+  if(dirty && !confirm('Заменить текущие записи? Несохранённые данные будут потеряны.')) return;
+  const sample=on?{
+    model:'Условная ДГУ 100 кВт, кожух',seller:'Пример 01',date:'2026-10-25',serial:'DEMO-118',paper:'DEMO-118',
+    last:'3500',current:'3420',lastDate:'2026-09-10',defectsNote:'По записи осмотра есть замечание к дверце кожуха.',
+    idStatus:'verified',idEvidence:'Паспорт № 118 и фото от 25.10',
+    kitStatus:'verified',kitEvidence:'Опись 01 от 24.10',
+    hoursStatus:'conflict',hoursEvidence:'В акте ТО больше моточасов, чем на фото',
+    serviceStatus:'verified',serviceEvidence:'Копия акта № 28 от 10.09',
+    testStatus:'absent',defectsStatus:'pending',termsStatus:'pending',
+    newPrice:'1200000',newExtras:'40000',usedPrice:'850000',usedExtras:'140000',sameScope:true,
+    nextStep:'Запросить историю счётчика и заключение специалиста.'
+  }:{};
+  for(const node of controls) {
+    if(node.type==='checkbox') node.checked=!!sample[node.id];
+    else node.value=sample[node.id]??(node.tagName==='SELECT'?'pending':'');
+  }
+  demo=on;dirty=false;refresh();
+}
+$('inputs').addEventListener('input',()=>{dirty=true;refresh()});
+$('sample').onclick=()=>loadExample(true);
+$('reset').onclick=()=>loadExample(false);
+$('print').onclick=$('print2').onclick=()=>{refresh();window.print()};
+$('export').onclick=()=>{refresh();download('dgu-inspection.txt',$('report').textContent)};
+window.addEventListener('beforeprint',refresh);
+refresh();
+</script></body></html>
